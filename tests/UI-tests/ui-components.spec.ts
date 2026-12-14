@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
     await page.goto('https://playground.bondaracademy.com')
 })
 
-test.describe('Form Layouts page', () => {
+test.describe('Form Layouts page', { tag: ['@smoke','@regression'] }, () => {
 
     test.beforeEach(async ({ page }) => {
 
@@ -43,7 +43,7 @@ test.describe('Form Layouts page', () => {
 
 })
 
-test('Checkboxes', async({page})=>{
+test('Checkboxes',{ tag: ['@regression'] }, async({page})=>{
     await page.getByText('Modal & Overlays').click()
     await page.getByText('Toastr').click()
 
@@ -65,7 +65,7 @@ test('Checkboxes', async({page})=>{
     }
 })
 
-test('Lists and Dropdowns', async({page})=>{
+test('Lists and Dropdowns',{ tag: ['@regression'] }, async({page})=>{
     await page.getByText('Modal & Overlays').click()
     await page.getByText('Toastr').click()
 
@@ -98,7 +98,7 @@ test('Lists and Dropdowns', async({page})=>{
     }
 })
 
-test('Tooltips', async({page})=>{
+test('Tooltips',{ tag: ['@regression'] }, async({page})=>{
     await page.getByText('Modal & Overlays').click()
     await page.getByText('Tooltip').click()
 
@@ -108,7 +108,7 @@ test('Tooltips', async({page})=>{
 
 })
 
-test('Dialogs', async({page})=>{
+test('Dialogs', { tag: ['@smoke','@regression'] }, async({page})=>{
     await page.getByText('Tables & Data').click()
     await page.getByText('Smart Table').click()
 
@@ -120,7 +120,7 @@ test('Dialogs', async({page})=>{
     await expect(page.locator('tr', {hasText: 'mdo@gmail.com'})).not.toBeVisible()
 })
 
-test('web tables', async({page})=>{
+test('web tables', { tag: ['@smoke','@regression'] }, async({page})=>{
     await page.getByText('Tables & Data').click()
     await page.getByText('Smart Table').click()
 
@@ -174,7 +174,7 @@ test('Datepicker for hardcoded dates', async({page})=>{
     //await expect(calendarInputField).toHaveValue('Nov 2, 2026')
 })
 
-test('Datepicker for dynamic dates', async({page})=>{
+test('Datepicker for dynamic dates',{ tag: ['@smoke'] }, async({page})=>{
 
     //dynamically getting date
     await page.getByText('Forms').click()
@@ -197,7 +197,7 @@ test('Datepicker for dynamic dates', async({page})=>{
 
 })
 
-test('Datepicker for future months', async({page})=>{
+test('Datepicker for future months',{ tag: ['@regression'] }, async({page})=>{
 
     await page.getByText('Forms').click()
     await page.getByText('Datepicker').click()
@@ -228,7 +228,7 @@ test('Datepicker for future months', async({page})=>{
     await expect(calendarInputField).toHaveValue(expectedDate)
 })
 
-test('Sliders', async({page})=>{
+test('Sliders', { tag: ['@regression'] }, async({page})=>{
 
     //1 setting the attribute values
 
@@ -257,7 +257,7 @@ test('Sliders', async({page})=>{
     await expect(tempBox).toContainText('30')
 })
 
-test('iframes', async ({page})=>{
+test('iframes', { tag: ['@smoke'] }, async ({page})=>{
 
     await page.getByText('Modal & Overlays').click()
     await page.getByText('Dialog').click()
@@ -268,7 +268,7 @@ test('iframes', async ({page})=>{
 
 })
 
-test('dragndrop', async ({page})=>{
+test('dragndrop', { tag: ['@smoke'] },async ({page})=>{
 
     await page.getByText('Extra Components').click()
     await page.getByText('Drag & Drop').click()

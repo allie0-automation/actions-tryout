@@ -21,7 +21,7 @@ test.beforeEach(async ({ page }) => {
 
 // })
 
-test('Alternative waiting', async ({ page }) => {
+test('Alternative waiting', { tag: ['@smoke'] }, async ({ page }) => {
     const dialogWithDelayForm = page.locator('nb-card', { hasText: 'Open Dialog with Delay' })
     await dialogWithDelayForm.getByRole('button', { name: '3 seconds' }).click()
     const dialogContainer = page.locator('nb-dialog-container')

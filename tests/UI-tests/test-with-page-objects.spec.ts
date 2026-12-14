@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 
 })
 
-test('Navigate to form layouts page', async ({ page }) => {
+test('Navigate to form layouts page', { tag: ['@smoke','@regression'] }, async ({ page }) => {
 
     const pom = new PageManager(page)
     await pom.navigateTo.datePickerPage()
@@ -19,7 +19,7 @@ test('Navigate to form layouts page', async ({ page }) => {
 
 })
 
-test('Submit form with paremetized methods', async ({ page }) => {
+test('Submit form with paremetized methods', { tag: ['@smoke','@regression'] }, async ({ page }) => {
 
     const pom = new PageManager(page)
 

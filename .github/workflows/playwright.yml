@@ -4,6 +4,20 @@ on:
     branches: [ main, master ]
   pull_request:
     branches: [ main, master ]
+  schedule:
+    - cron: "0 2 * * *"        # nightly at 02:00 UTC
+  workflow_dispatch:           # manual run, with options
+    inputs:
+      tag:
+        description: Which tests to run
+        type: choice
+        options: [smoke, regression, all]
+        default: smoke
+      browser:
+        description: Which browser project
+        type: choice
+        options: [chromium, firefox, webkit, all]
+        default: chromium
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -16,8 +30,27 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
-    - name: Run Playwright tests
-      run: npx playwright test
+    - name: Decide what to run
+      id: select
+      env:
+        EVENT: ${{ github.event_name }}
+        INPUT_TAG: ${{ inputs.tag }}
+        INPUT_BROWSER: ${{ inputs.browser }}
+      run: |
+        case "$EVENT" in
+          workflow_dispatch) TAG="$INPUT_TAG"; BROWSER="$INPUT_BROWSER" ;;
+          schedule)          TAG="regression";  BROWSER="all" ;;
+          *)                 TAG="smoke";       BROWSER="chromium" ;;
+        esac
+
+        ARGS=""
+        if [ "$TAG" != "all" ]; then ARGS="$ARGS --grep @$TAG"; fi
+        if [ "$BROWSER" != "all" ]; then ARGS="$ARGS --project=$BROWSER"; fi
+        echo "args=$ARGS" >> "$GITHUB_OUTPUT"
+
+    - name: Run tests
+      run: npx playwright test ${{ steps.select.outputs.args }}
+      
     - uses: actions/upload-artifact@v5
       if: ${{ !cancelled() }}
       with:
