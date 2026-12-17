@@ -12,7 +12,7 @@ on:
         description: Which tests to run
         type: choice
         options: [smoke, regression, all]
-        default: smoke
+        default: regression
       browser:
         description: Which browser project
         type: choice
@@ -40,7 +40,7 @@ jobs:
         case "$EVENT" in
           workflow_dispatch) TAG="$INPUT_TAG"; BROWSER="$INPUT_BROWSER" ;;
           schedule)          TAG="regression";  BROWSER="all" ;;
-          *)                 TAG="smoke";       BROWSER="chromium" ;;
+          *)                 TAG="all";       BROWSER="all" ;;
         esac
 
         ARGS=""
