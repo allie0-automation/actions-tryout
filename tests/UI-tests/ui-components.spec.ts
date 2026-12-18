@@ -15,6 +15,7 @@ test.describe('Form Layouts page', { tag: ['@smoke', '@regression'] }, () => {
 
     test('Input Fields', async ({ page }) => {
         const usingGridEmailInput = page.locator('nb-card', { hasText: 'Using the Grid' }).getByRole('textbox', { name: 'Email' })
+        await expect(usingGridEmailInput).toBeVisible()
         await usingGridEmailInput.fill('test@test.com')
         await usingGridEmailInput.clear()
         await usingGridEmailInput.pressSequentially('test2@test.com', { delay: 200 })
@@ -29,6 +30,7 @@ test.describe('Form Layouts page', { tag: ['@smoke', '@regression'] }, () => {
 
     test('Radio Buttons', async ({ page }) => {
         const usingGridForm = page.locator('nb-card', { hasText: 'Using the Grid' })
+        await expect(usingGridForm).toBeVisible()
         await usingGridForm.getByLabel('Option 1').check({ force: true }) // be careful using this, only if visually hidden
         await usingGridForm.getByRole('radio', { name: 'Option 2' }).check({ force: true })
 
@@ -72,7 +74,7 @@ test('Lists and Dropdowns', { tag: ['@regression'] }, async ({ page }) => {
     await page.getByText('Toastr').click()
 
     //standard dropdown
-
+    await expect(page.locator('.form-group', { hasText: 'Toast type: ' })).toBeVisible()
     await page.locator('.form-group', { hasText: 'Toast type: ' }).getByRole('combobox').selectOption('info')
     await expect(page.getByRole('combobox')).toHaveValue('info')
 
@@ -104,6 +106,7 @@ test('Tooltips', { tag: ['@regression'] }, async ({ page }) => {
     await page.getByText('Modal & Overlays').click()
     await page.getByText('Tooltip').click()
 
+    await expect(page.getByRole('button', { name: 'Top' })).toBeVisible()
     // to get tooltips press f8 to pause the browser so you have a chance to see them
     await page.getByRole('button', { name: 'Top' }).hover()
     await expect(page.getByRole('tooltip')).toHaveText('This is a tooltip')
@@ -127,8 +130,9 @@ test('web tables', { tag: ['@smoke', '@regression'] }, async ({ page }) => {
     await page.getByText('Smart Table').click()
 
     //1 how to select row by visible unique text
-
+    await expect(page.locator('nb-card-body table')).toBeVisible()
     const tableRowByEmail = page.getByRole('row', { name: 'twitter@outlook.com' })
+    
     await tableRowByEmail.locator('.nb-edit').click()
     await tableRowByEmail.getByPlaceholder('Age').fill('123')
     await tableRowByEmail.locator('.nb-checkmark').click()
@@ -250,6 +254,7 @@ test('Sliders', { tag: ['@regression'] }, async ({ page }) => {
     //using mouse movement
 
     const tempBox = page.locator('[tabtitle="Temperature"] ngx-temperature-dragger')
+    await expect(tempBox).toBeVisible()
     await tempBox.scrollIntoViewIfNeeded()
 
     const box = await tempBox.boundingBox()
@@ -281,6 +286,7 @@ test('dragndrop', { tag: ['@smoke'] }, async ({ page }) => {
     await page.getByText('Drag & Drop').click()
 
     //option 1
+    await expect(page.getByText('Clean my room')).toBeVisible()
     await page.getByText('Clean my room').dragTo(page.locator('#drop-list'))
 
 
