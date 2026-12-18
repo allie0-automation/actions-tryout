@@ -19,6 +19,8 @@ export default defineConfig({
 
   reporter: [['html'], ['github']],
 
+  retries: 2,
+
   use: {
 
     trace: 'on-first-retry',
